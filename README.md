@@ -69,15 +69,29 @@ Since 1.9.0, aggregation is not limited to git. In a colocated git + jj reposito
 ### Web Version
 
 ```bash
+npx spec-reader --port 5173
+```
+
+This downloads and runs Spek without a global install or adding it to your project. Run it from a directory containing `openspec/`; Spek opens that project at http://127.0.0.1:5173. You can also start it elsewhere and choose a project in the UI. Press Ctrl+C to stop the server.
+
+Choose a different server port with `npx spec-reader --port 8080` (then open http://127.0.0.1:8080).
+
+If npm cannot resolve the package using its configured registry, use the npm registry explicitly:
+
+```bash
+npx --registry=https://registry.npmjs.org --yes spec-reader@1.9.3 --port 5173
+```
+
+#### Run Spek from source
+
+```bash
 git clone https://github.com/spekhq/spek.git
 cd spek
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173, enter a path to a repo containing an `openspec/` directory, and start browsing.
-
-> `npm install` compiles the shared `@spekjs/core` package, and `npm run dev` rebuilds it before launching — so a fresh clone starts with no extra build step.
+Open http://localhost:5173 to develop the web app.
 
 ### VS Code Extension
 

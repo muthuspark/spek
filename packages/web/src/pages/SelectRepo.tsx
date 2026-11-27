@@ -21,6 +21,23 @@ export function SelectRepo() {
 
   const detect = useDetect(inputPath);
 
+  useEffect(() => {
+    let projectPath = "";
+    fetch("/api/fs/cwd")
+      .then((response) => response.json())
+      .then((data: { path?: string }) => {
+        if (!data.path) return;
+        projectPath = data.path;
+        setInputPath(projectPath);
+        return fetch(`/api/fs/detect?path=${encodeURIComponent(projectPath)}`);
+      })
+      .then((response) => response?.json())
+      .then((data) => {
+        if (data?.hasOpenSpec) openRepo(projectPath);
+      })
+      .catch(() => undefined);
+  }, []);
+
   async function selectFolder() {
     setPickerLoading(true);
     setPickerError(null);

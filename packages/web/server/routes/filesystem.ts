@@ -8,6 +8,10 @@ import { promisify } from "node:util";
 export const filesystemRouter = Router();
 const execFileAsync = promisify(execFile);
 
+filesystemRouter.get("/cwd", (_req, res) => {
+  res.json({ path: process.env.SPEK_PROJECT_DIR || process.cwd() });
+});
+
 async function selectFolder(): Promise<string | null> {
   if (process.platform === "darwin") {
     const { stdout } = await execFileAsync("osascript", [

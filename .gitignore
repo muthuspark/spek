@@ -3,6 +3,7 @@ dist/
 *.log
 .DS_Store
 packages/core/dist/
+packages/cli/app/
 packages/vscode/dist/
 # Webview assets are built by CI before packaging (see .github/workflows/vscode-publish.yml),
 # mirroring packages/intellij/.gitignore. A committed copy is always stale against src/.
